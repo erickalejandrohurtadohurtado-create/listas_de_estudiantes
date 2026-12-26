@@ -4,295 +4,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control de Asistencia</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='stylees.css') }}">
+    <title>Iniciar sesión | Asistencia Escolar</title>
+    <link rel="stylesheet" href="/static/styless_login.css">
 </head>
+<body class="auth-page">
 
-<body>
+    <main class="auth-container">
+        <section class="auth-card">
 
-    <!-- ENCABEZADO -->
-    <header class="header">
+            <div class="auth-logo">A</div>
+            <span class="auth-tag">SISTEMA DE GESTIÓN ESCOLAR</span>
 
-        <div class="logo">
-            <div class="logo-icon">A</div>
+            <h1>Bienvenido de nuevo</h1>
+            <p class="auth-description">
+                Ingresa tus datos para acceder al sistema de asistencia escolar.
+            </p>
 
-            <div>
-                <h1>Asistencia Escolar</h1>
-                <p>Sistema de control estudiantil</p>
-            </div>
-        </div>
+            <form action="/static/styless_login.css" method="POST">
 
-        <nav>
-            <a href="#" class="active">Inicio</a>
-            <a href="#">Estudiantes</a>
-            <a href="#">Asistencia</a>
-            <a href="#">Reportes</a>
-            <a href="/login">Cerrar sesión</a>
-        </nav>
-
-    </header>
-
-    <!-- CONTENEDOR PRINCIPAL -->
-    <main class="container">
-
-        <!-- BIENVENIDA -->
-        <section class="welcome">
-
-            <div>
-                <span class="tag">PANEL PRINCIPAL</span>
-
-                <h2>¡Bienvenido al sistema!</h2>
-
-                <p>Administra y controla la asistencia de tus estudiantes.</p>
-            </div>
-
-            <div class="date-box">
-                <label for="fecha">Fecha de asistencia</label>
-                <input type="date" id="fecha">
-            </div>
-
-        </section>
-
-        <!-- ESTADÍSTICAS -->
-        <section class="statistics">
-
-            <div class="stat-card">
-                <div class="stat-icon blue">👨‍🎓</div>
-                <p>Total de estudiantes</p>
-                <h3 id="total">5</h3>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon green">✓</div>
-                <p>Presentes</p>
-                <h3 id="presentes">0</h3>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon red">✕</div>
-                <p>Ausentes</p>
-                <h3 id="ausentes">0</h3>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon orange">◷</div>
-                <p>Atrasados</p>
-                <h3 id="atrasados">0</h3>
-            </div>
-
-        </section>
-
-        <!-- LISTA DE ASISTENCIA -->
-        <section class="attendance-section">
-
-            <div class="section-header">
-
-                <div>
-                    <h2>Lista de asistencia</h2>
-                    <p>Selecciona el estado de cada estudiante.</p>
+                <div class="form-group">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo"
+                           placeholder="ejemplo@correo.com" required>
                 </div>
 
-                <input
-                    type="text"
-                    id="buscar"
-                    placeholder="Buscar estudiante..."
-                >
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Ingresa tu contraseña" required>
+                </div>
 
-            </div>
+                <div class="forgot-password">
+                    <a href="/static/styless_login.css"
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
 
-            <!-- TABLA -->
-            <div class="table-container">
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>N.º</th>
-                            <th>Estudiante</th>
-                            <th>Curso</th>
-                            <th>Asistencia</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="lista-estudiantes">
-
-                        <tr>
-                            <td>1</td>
-                            <td>Juan Pérez</td>
-                            <td>Primero A</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="status present" data-status="presente">Presente</button>
-                                    <button class="status absent" data-status="ausente">Ausente</button>
-                                    <button class="status late" data-status="atrasado">Atrasado</button>
-                                </div>
-                                <span class="current-status">Sin registrar</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>2</td>
-                            <td>María López</td>
-                            <td>Primero A</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="status present" data-status="presente">Presente</button>
-                                    <button class="status absent" data-status="ausente">Ausente</button>
-                                    <button class="status late" data-status="atrasado">Atrasado</button>
-                                </div>
-                                <span class="current-status">Sin registrar</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td>Carlos Sánchez</td>
-                            <td>Primero A</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="status present" data-status="presente">Presente</button>
-                                    <button class="status absent" data-status="ausente">Ausente</button>
-                                    <button class="status late" data-status="atrasado">Atrasado</button>
-                                </div>
-                                <span class="current-status">Sin registrar</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>4</td>
-                            <td>Ana Torres</td>
-                            <td>Primero A</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="status present" data-status="presente">Presente</button>
-                                    <button class="status absent" data-status="ausente">Ausente</button>
-                                    <button class="status late" data-status="atrasado">Atrasado</button>
-                                </div>
-                                <span class="current-status">Sin registrar</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>5</td>
-                            <td>Pedro Ramírez</td>
-                            <td>Primero A</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="status present" data-status="presente">Presente</button>
-                                    <button class="status absent" data-status="ausente">Ausente</button>
-                                    <button class="status late" data-status="atrasado">Atrasado</button>
-                                </div>
-                                <span class="current-status">Sin registrar</span>
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <!-- BOTÓN GUARDAR -->
-            <div class="bottom-actions">
-
-                <p>Registra la asistencia de todos los estudiantes.</p>
-
-                <button class="save-button" id="guardar">
-                    Guardar asistencia
+                <button type="submit" class="auth-button">
+                    Iniciar sesión →
                 </button>
+            </form>
 
+            <div class="auth-switch">
+                ¿Aún no tienes una cuenta?
+                <a href="/static/styless_login.css">Regístrate aquí</a>
             </div>
+
+            <footer class="auth-footer">
+                © 2026 Asistencia Escolar
+            </footer>
 
         </section>
-
     </main>
-
-    <!-- PIE DE PÁGINA -->
-    <footer>
-        <p>© 2026 Sistema de Asistencia Escolar | Todos los derechos reservados.</p>
-    </footer>
-
-    <script>
-        // Establecer la fecha actual
-        document.getElementById("fecha").value =
-            new Date().toISOString().split("T")[0];
-
-        // Buscar estudiantes
-        document.getElementById("buscar").addEventListener("input", function () {
-            const texto = this.value.toLowerCase();
-
-            document.querySelectorAll("#lista-estudiantes tr").forEach(fila => {
-                fila.style.display = fila.textContent.toLowerCase().includes(texto)
-                    ? ""
-                    : "none";
-            });
-        });
-
-        // Seleccionar asistencia
-        document.querySelectorAll(".status").forEach(boton => {
-            boton.addEventListener("click", function () {
-                const fila = this.closest("tr");
-                const estado = this.dataset.status;
-                const texto = fila.querySelector(".current-status");
-
-                fila.querySelectorAll(".status").forEach(btn => {
-                    btn.classList.remove("selected");
-                });
-
-                this.classList.add("selected");
-
-                texto.textContent = estado.charAt(0).toUpperCase() + estado.slice(1);
-                texto.className = "current-status " + estado;
-
-                actualizarEstadisticas();
-            });
-        });
-
-        // Actualizar estadísticas
-        function actualizarEstadisticas() {
-            const filas = document.querySelectorAll("#lista-estudiantes tr");
-
-            let presentes = 0;
-            let ausentes = 0;
-            let atrasados = 0;
-
-            filas.forEach(fila => {
-                const estado = fila.querySelector(".current-status");
-
-                if (estado.classList.contains("presente")) presentes++;
-                if (estado.classList.contains("ausente")) ausentes++;
-                if (estado.classList.contains("atrasado")) atrasados++;
-            });
-
-            document.getElementById("total").textContent = filas.length;
-            document.getElementById("presentes").textContent = presentes;
-            document.getElementById("ausentes").textContent = ausentes;
-            document.getElementById("atrasados").textContent = atrasados;
-        }
-
-        // Guardar asistencia
-        document.getElementById("guardar").addEventListener("click", function () {
-            const filas = document.querySelectorAll("#lista-estudiantes tr");
-
-            const datos = [];
-
-            filas.forEach(fila => {
-                datos.push({
-                    estudiante: fila.cells[1].textContent,
-                    curso: fila.cells[2].textContent,
-                    estado: fila.querySelector(".current-status").textContent
-                });
-            });
-
-            localStorage.setItem(
-                "asistencia",
-                JSON.stringify(datos)
-            );
-
-            alert("¡Asistencia guardada correctamente!");
-        });
-    </script>
 
 </body>
 </html>
