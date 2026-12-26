@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduControl | Asistencia Estudiantil</title>
+    <link rel="stylesheet" href="stylees.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">E</span>
+            <div>
+                <h1>EduControl</h1>
+                <p>Sistema de asistencia</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#inicio" class="active">Inicio</a>
+            <a href="#asistencia">Asistencia</a>
+            <a href="#estudiantes">Estudiantes</a>
+        </nav>
+    </header>
+
+    <main class="container" id="inicio">
+
+        <section class="welcome">
+            <div>
+                <span class="tag">PANEL DE CONTROL</span>
+                <h2>Control de asistencia</h2>
+                <p>Administra y registra la asistencia de tus estudiantes fácilmente.</p>
+            </div>
+
+            <div class="date-box">
+                <label for="fecha">Fecha de asistencia</label>
+                <input type="date" id="fecha">
+            </div>
+        </section>
+
+        <section class="statistics">
+            <article class="stat-card">
+                <span class="stat-icon blue">👥</span>
+                <p>Total de estudiantes</p>
+                <h3 id="total">4</h3>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon green">✓</span>
+                <p>Presentes</p>
+                <h3 id="presentes">0</h3>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon red">✕</span>
+                <p>Ausentes</p>
+                <h3 id="ausentes">0</h3>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon orange">◷</span>
+                <p>Atrasados</p>
+                <h3 id="atrasados">0</h3>
+            </article>
+        </section>
+
+        <section class="attendance-section" id="asistencia">
+
+            <div class="section-header">
+                <div>
+                    <h2>Lista de estudiantes</h2>
+                    <p>Selecciona el estado de cada estudiante.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="buscar"
+                    placeholder="Buscar estudiante..."
+                    aria-label="Buscar estudiante"
+                >
+            </div>
+
+            <div class="table-container" id="estudiantes">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N.º</th>
+                            <th>Estudiante</th>
+                            <th>Estado de asistencia</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista">
+                        <tr>
+                            <td>01</td>
+                            <td>Juan Pérez</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="status present" data-status="Presente">Presente</button>
+                                    <button class="status absent" data-status="Ausente">Ausente</button>
+                                    <button class="status late" data-status="Atrasado">Atrasado</button>
+                                </div>
+                                <span class="current-status">Sin registrar</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>02</td>
+                            <td>María López</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="status present" data-status="Presente">Presente</button>
+                                    <button class="status absent" data-status="Ausente">Ausente</button>
+                                    <button class="status late" data-status="Atrasado">Atrasado</button>
+                                </div>
+                                <span class="current-status">Sin registrar</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>03</td>
+                            <td>Carlos Sánchez</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="status present" data-status="Presente">Presente</button>
+                                    <button class="status absent" data-status="Ausente">Ausente</button>
+                                    <button class="status late" data-status="Atrasado">Atrasado</button>
+                                </div>
+                                <span class="current-status">Sin registrar</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>04</td>
+                            <td>Ana Torres</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="status present" data-status="Presente">Presente</button>
+                                    <button class="status absent" data-status="Ausente">Ausente</button>
+                                    <button class="status late" data-status="Atrasado">Atrasado</button>
+                                </div>
+                                <span class="current-status">Sin registrar</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bottom-actions">
+                <p id="mensaje">Todavía no has guardado la asistencia.</p>
+                <button class="save-button" id="guardar">Guardar asistencia</button>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 EduControl | Sistema de gestión estudiantil</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const filas = document.querySelectorAll("#lista tr");
+        const fecha = document.getElementById("fecha");
+        const buscar = document.getElementById("buscar");
+
+        // Colocar la fecha actual
+        fecha.value = new Date().toLocaleDateString("en-CA");
+
+        // Registrar asistencia
+        filas.forEach(fila => {
+            const botones = fila.querySelectorAll(".status");
+            const estado = fila.querySelector(".current-status");
+
+            botones.forEach(boton => {
+                boton.addEventListener("click", () => {
+                    estado.textContent = boton.dataset.status;
+                    estado.className = "current-status " +
+                        boton.dataset.status.toLowerCase();
+
+                    botones.forEach(b => b.classList.remove("selected"));
+                    boton.classList.add("selected");
+
+                    actualizarEstadisticas();
+                    document.getElementById("mensaje").textContent =
+                        "Hay cambios pendientes de guardar.";
+                });
+            });
+        });
+
+        // Actualizar estadísticas
+        function actualizarEstadisticas() {
+            let presentes = 0;
+            let ausentes = 0;
+            let atrasados = 0;
+
+            filas.forEach(fila => {
+                const estado = fila.querySelector(".current-status").textContent;
+
+                if (estado === "Presente") presentes++;
+                if (estado === "Ausente") ausentes++;
+                if (estado === "Atrasado") atrasados++;
+            });
+
+            document.getElementById("total").textContent = filas.length;
+            document.getElementById("presentes").textContent = presentes;
+            document.getElementById("ausentes").textContent = ausentes;
+            document.getElementById("atrasados").textContent = atrasados;
+        }
+
+        // Buscar estudiantes
+        buscar.addEventListener("input", () => {
+            const texto = buscar.value.toLowerCase();
+
+            filas.forEach(fila => {
+                const nombre = fila.children[1].textContent.toLowerCase();
+                fila.style.display = nombre.includes(texto) ? "" : "none";
+            });
+        });
+
+        // Guardar asistencia en el navegador
+        document.getElementById("guardar").addEventListener("click", () => {
+            const registros = [];
+
+            filas.forEach(fila => {
+                registros.push({
+                    nombre: fila.children[1].textContent,
+                    estado: fila.querySelector(".current-status").textContent
+                });
+            });
+
+            const sinRegistrar = registros.some(r => r.estado === "Sin registrar");
+
+            if (sinRegistrar) {
+                document.getElementById("mensaje").textContent =
+                    "Debes registrar a todos los estudiantes antes de guardar.";
+                return;
+            }
+
+            const datos = {
+                fecha: fecha.value,
+                estudiantes: registros
+            };
+
+            localStorage.setItem(
+                "asistencia_" + fecha.value,
+                JSON.stringify(datos)
+            );
+
+            document.getElementById("mensaje").textContent =
+                "¡Asistencia guardada correctamente!";
+        });
+
+        // Cargar los registros de la fecha seleccionada
+        function cargarAsistencia() {
+            const datos = localStorage.getItem("asistencia_" + fecha.value);
+
+            filas.forEach(fila => {
+                const estado = fila.querySelector(".current-status");
+                const botones = fila.querySelectorAll(".status");
+
+                estado.textContent = "Sin registrar";
+                estado.className = "current-status";
+                botones.forEach(b => b.classList.remove("selected"));
+            });
+
+            if (datos) {
+                const registros = JSON.parse(datos);
+
+                filas.forEach(fila => {
+                    const nombre = fila.children[1].textContent;
+                    const registro = registros.estudiantes.find(r => r.nombre === nombre);
+
+                    if (registro) {
+                        const boton = [...fila.querySelectorAll(".status")]
+                            .find(b => b.dataset.status === registro.estado);
+
+                        if (boton) boton.click();
+                    }
+                });
+            }
+
+            actualizarEstadisticas();
+        }
+
+        fecha.addEventListener("change", cargarAsistencia);
+
+        actualizarEstadisticas();
+    </script>
+
+</body>
+</html>
